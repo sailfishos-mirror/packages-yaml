@@ -162,7 +162,7 @@ test(write_unlocks, [ condition(current_prolog_flag(threads, true)),
                      ]) :-
     tmp_file_stream(text, File, Out),
     call_cleanup(
-        ( yaml_write(Out, _{a:1}),
+        ( yaml_write(Out, #{a:1}),
           thread_create(format(Out, 'after~n', []), Id, []),
           thread_join(Id, Status),
           assertion(Status == true),
